@@ -1,4 +1,4 @@
-const CACHE = "calcpass-v1";
+const CACHE = "calcpass-v2";
 const ASSETS = ["./calcpass.html", "./calcpass.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -13,5 +13,17 @@ self.addEventListener("activate", e => {
 });
 
 self.addEventListener("fetch", e => {
-  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+  e.respondWith(
+    caches.match(e.request).then(r => {
+      // Bei HTML immer Netzt prüfen (Cache-First mit Network-Fallback)
+      if (e.request.mode === "navigate" || e.request.url.endsWith(".html")) {
+        return fetch(e.request).then(resp => {
+          const clone = resp.clone();
+          caches.open(CACHE).then(c => c.put(e.request, clone));
+          return resp;
+        }).catch(() => r);
+      }
+      return r || fetch(e.request);
+    })
+  );
 });
