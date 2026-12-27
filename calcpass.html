@@ -121,7 +121,14 @@ input.addEventListener("input", () => { input.value = input.value.replace(/\D/g,
 input.focus();
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+  navigator.serviceWorker.register("./sw.js").then(reg => {
+    // Check for updates every 60s
+    setInterval(() => reg.update(), 60000);
+    // Reload when new SW takes control
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      window.location.reload();
+    });
+  }).catch(() => {});
 }
 </script>
 </body>
