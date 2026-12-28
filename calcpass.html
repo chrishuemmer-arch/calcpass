@@ -76,7 +76,7 @@
   <h1>CalcPass</h1>
   <label for="code">Code (8 Ziffern)</label>
   <input id="code" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="00000000">
-  <button id="calc">Calcul</button>
+  <button id="calc">Berechnen</button>
   <div class="result" id="result"></div>
   <div class="error" id="error"></div>
 </div>
@@ -108,7 +108,7 @@ function go() {
   const r = calcPass(input.value.trim());
   if (r === null) {
     result.textContent = "";
-    error.textContent = "Erreur de saisie ! (8 Ziffern noetig)";
+    error.textContent = "Eingabefehler ! (8 Ziffern nötig)";
   } else {
     result.textContent = r;
     error.textContent = "";
@@ -131,5 +131,6 @@ if ("serviceWorker" in navigator) {
   }).catch(() => {});
 }
 </script>
+ <center>©2026 Feline Systems Ltd.</center>
 </body>
 </html>
